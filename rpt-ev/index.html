@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1048,7 +1048,7 @@ html:is([lang="vi-VN"],[lang="ro-RO"],[lang="es-ES"]){--presentation-font:RPTExt
   <span id="position" role="status"></span>
   <div class="control-buttons">
     <button id="menu" type="button"></button>
-    <button id="language" type="button" aria-haspopup="dialog">中文</button>
+    <button id="language" type="button" aria-haspopup="dialog">EN</button>
     <button id="currency" type="button" aria-haspopup="dialog"></button>
     <button id="play" type="button" aria-pressed="false"></button>
     <button id="notes" type="button"></button>
@@ -2220,8 +2220,9 @@ const original=document.documentElement.cloneNode(true);
 const library=JSON.parse(get('resources').textContent);
 const {product,assets}=library;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-let language='zh';
-let locale=library.zh;
+const languagePreferenceKey='rpt-guide-2026-language-preference';
+let language='en';
+let locale=library[language];
 const languageOptions={
   zh:{tag:'zh-CN',label:'简体中文',short:'中文'},
   en:{tag:'en-US',label:'English',short:'EN'},
@@ -3014,7 +3015,6 @@ function selectLanguage(newLanguage){
   language=newLanguage;
   locale=library[language];
   document.documentElement.lang=languageOptions[language].tag;
-  try{localStorage.setItem('rpt-guide-2026-language',language);}catch{}
   clearPageTimers();
   activated=false;
   mount();
@@ -3213,6 +3213,7 @@ get('language-list').onclick=event=>{
   const code=event.target.closest('button')?.dataset.language;
   if(!code)return;
   get('language-editor').close();
+  try{localStorage.setItem(languagePreferenceKey,code);}catch{}
   if(code!==language)selectLanguage(code);
 };
 function writeCurrencyControl(){
@@ -3316,9 +3317,9 @@ window.addEventListener('beforeprint',()=>{
   stages.forEach((node,i)=>{node.querySelectorAll('[data-count]').forEach(x=>{x.textContent=fmt(Number(x.dataset.count));});});
 });
 window.addEventListener('pagehide',()=>{clearPageTimers();clearInterval(speakerTimer);if(speakerWindow&&!speakerWindow.closed)speakerWindow.close();});
-let selected='zh';
+let selected=language;
 try{
-  const preference=localStorage.getItem('rpt-guide-2026-language');
+  const preference=localStorage.getItem(languagePreferenceKey);
   if(Object.hasOwn(languageOptions,preference))selected=preference;
   active=bounds(Number(localStorage.getItem('rpt-guide-2026-position'))||0,0,visualCode.length-1);
 }catch{}
