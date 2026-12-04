@@ -2525,7 +2525,7 @@ function pageBody(page){
     case 4:
       return panel(heading,'<div class="split"><figure class="product cabinet-photo" data-cabinet-photo><div class="cabinet-viewport"><img src="'+photos.openDetail+'" alt="'+esc(b('开柜结构图','Open-cabinet view'))+'"></div><figcaption class="demo-label"><span data-cabinet-caption>'+esc(b('开柜结构图','Open-cabinet view'))+'</span></figcaption></figure>'+
         '<div class="axes"><div data-explode>'+moduleGraphic(i)+'</div><div class="axis-list" data-group="modules">'+local('modules').map((name,j)=>'<button type="button" data-option="'+j+'" class="'+(i===j?'selected':'')+'" aria-pressed="'+(i===j)+'">'+esc(name)+'</button>').join('')+
-        '</div><p class="module-note" data-module-note>'+esc(local('moduleNotes')[i])+'</p></div></div>'+caution(b('功能拆解示意 · 不代表部件安装位置','Functional exploded schematic · not physical placement')));
+        '</div><p class="module-note" data-module-note>'+esc(local('moduleNotes')[i])+'</p></div></div>');
     case 5:
       return '<div class="copy">'+title(heading)+subtitle(sub)+'<p class="ad-charging"><strong>'+
         esc(b('双枪直流快充','Dual DC fast charging'))+'</strong>'+esc(b('双枪同时充电时，每枪最高 60 kW。','Up to 60 kW per connector when both are in use.'))+'</p></div>'+
