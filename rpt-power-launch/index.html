@@ -2496,7 +2496,7 @@ function chargeGraphic(n){
   const car=(x,opacity)=>'<path opacity="'+opacity+'" d="M'+x+' 98l11-27 26-16h57l25 16 15 27v22h-134z" fill="none" stroke="var(--muted)" stroke-width="2"/>';
   return svg(car(35,1)+car(428,n===2?1:.32)+moving(left,'charge')+
     (n===2?moving(right,'charge'):line(right,'line'))+
-    '<image href="'+esc(assets.images.front)+'" x="253" y="65" width="94" height="142" preserveAspectRatio="xMidYMid meet"/>'+
+    '<image href="'+esc(assets.images.front)+'" x="243" y="50" width="114" height="172" preserveAspectRatio="xMidYMid meet"/>'+
     tx('CCS2',103,143,'','middle')+tx('CCS2',497,143,'','middle')+
     tx('A',103,209,'primary','middle')+tx(n===2?'B':'—',497,209,'primary','middle'),
     600,230,b('双车充电示意','Illustrative dual vehicle charging'));
